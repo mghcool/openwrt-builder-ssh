@@ -1,0 +1,7 @@
+# 本地部署文件（不入库）
+authorized_keys
+user_password
+.env
+*.log
+
+builder/

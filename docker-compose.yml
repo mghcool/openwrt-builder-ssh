@@ -1,0 +1,24 @@
+services:
+  openwrt-build:
+    build: .
+    image: openwrt-builder-ssh:latest
+    container_name: openwrt-build
+    restart: unless-stopped
+    ports:
+      - "2222:22"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - USER_PASSWORD=123456
+      # - USER_PASSWORD_FILE=/run/secrets/user_password
+      - SUDO_ACCESS=true # 方便 buildbot 用户密码免输入的 sudo
+      # 可选：同时允许公钥登录时，取消下面两行注释并挂载 authorized_keys
+      # - PUBLIC_KEY_FILE=/run/authorized_keys
+    volumes:
+      - openwrt-home:/builder
+      # - ./user_password:/run/secrets/user_password:ro
+      # - ./authorized_keys:/run/authorized_keys:ro
+
+volumes:
+  openwrt-home:
