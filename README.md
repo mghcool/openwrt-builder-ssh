@@ -90,8 +90,7 @@ chmod 600 user_password
 ```yaml
 services:
   openwrt-build:
-    build: .
-    image: openwrt-builder-ssh:latest
+    image: ghcr.io/mghcool/openwrt-builder-ssh:latest
     container_name: openwrt-build
     restart: unless-stopped
     ports:
